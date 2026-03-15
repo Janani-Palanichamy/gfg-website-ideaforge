@@ -1,0 +1,125 @@
+{
+  "communities": [
+    {
+      "id": "ai-lab",
+      "name": "AI & Machine Learning Lab",
+      "role": "faculty",
+      "department": "Computer Science",
+      "members": 286,
+      "summary": "Weekly deep-dives into ML research papers, hands-on sessions with model training, and collaborative projects.",
+      "activity": "Active now · 4 new posts today"
+    },
+    {
+      "id": "ds-circle",
+      "name": "Data Science Study Circle",
+      "role": "student",
+      "department": "Interdisciplinary",
+      "members": 134,
+      "summary": "Peer-driven group for problem sets, Kaggle competitions, and collaborative learning across degrees.",
+      "activity": "New session · “Intro to R” this Friday"
+    },
+    {
+      "id": "ux-guild",
+      "name": "UX & Product Design Guild",
+      "role": "mixed",
+      "department": "Design School",
+      "members": 89,
+      "summary": "Critiques, portfolio reviews, and guest sessions from industry designers focused on real-world product work.",
+      "activity": "Last activity · 2h ago"
+    },
+    {
+      "id": "career-network",
+      "name": "Career & Internship Network",
+      "role": "services",
+      "department": "Career Services",
+      "members": 412,
+      "summary": "Central hub for upcoming career fairs, recruiter AMAs, interview prep workshops, and alumni panels.",
+      "activity": "Upcoming · Internship Q&A on Monday"
+    }
+  ],
+  "events": [
+    {
+      "id": "event-1",
+      "title": "AI in Education: Hands-on Workshop",
+      "dateLabel": "Today · 4:00 PM",
+      "start": "2026-03-14T16:00:00",
+      "end": "2026-03-14T17:30:00",
+      "locationLabel": "Online",
+      "locationType": "online",
+      "status": "upcoming",
+      "host": "Dr. Smith",
+      "department": "Computer Science",
+      "duration": "90 min",
+      "shortMeta": "Hosted by Dr. Smith · Computer Science · 90 min",
+      "registrations": 42,
+      "summary": "Explore practical examples of how machine learning is being used to personalize learning and support instructors.",
+      "agenda": [
+        "Welcome & overview (10 min)",
+        "Live demo: models in the classroom (25 min)",
+        "Hands-on exercise in small groups (40 min)",
+        "Q&A and resources (15 min)"
+      ],
+      "audience": "Students interested in AI, education, or data science, and faculty exploring new teaching tools.",
+      "requirements": "A laptop and basic familiarity with Python or any data-analysis tool is helpful but not required."
+    },
+    {
+      "id": "event-2",
+      "title": "Data Science Lab: Intro to Regression",
+      "dateLabel": "Thu · 2:30 PM",
+      "start": null,
+      "end": null,
+      "locationLabel": "Room 3B · North Hall",
+      "locationType": "campus",
+      "status": "featured",
+      "host": "Statistics Department",
+      "department": "Statistics",
+      "duration": "2 hrs",
+      "shortMeta": "Faculty & TA‑led · Statistics Department · 2 hrs",
+      "registrations": 32,
+      "summary": "Hands-on introduction to linear regression for real data sets with TA support.",
+      "agenda": [],
+      "audience": "Students taking introductory statistics or related courses.",
+      "requirements": "Bring a laptop with R or Python installed."
+    },
+    {
+      "id": "event-3",
+      "title": "UX Guild: Portfolio Review Night",
+      "dateLabel": "Fri · 6:00 PM",
+      "start": null,
+      "end": null,
+      "locationLabel": "Hybrid",
+      "locationType": "hybrid",
+      "status": "community",
+      "host": "UX Guild",
+      "department": "Design School",
+      "duration": "60 min",
+      "shortMeta": "Student‑led · Design School · 60 min",
+      "registrations": 20,
+      "summary": "Get feedback on your portfolio from peers and visiting designers.",
+      "agenda": [],
+      "audience": "Students interested in UX and product design.",
+      "requirements": "Bring 1–2 portfolio pieces for review."
+    },
+    {
+      "id": "event-4",
+      "title": "Alumni AMA: Careers in Product",
+      "dateLabel": "Mon · 11:00 AM",
+      "start": null,
+      "end": null,
+      "locationLabel": "Main Auditorium",
+      "locationType": "campus",
+      "status": "special",
+      "host": "Career Services",
+      "department": "Career Services",
+      "duration": "75 min",
+      "shortMeta": "Career services · Cross‑campus · 75 min",
+      "registrations": 120,
+      "summary": "Panel Q&A with alumni working as PMs, designers, and engineers at top companies.",
+      "agenda": [],
+      "audience": "Open to all students exploring product careers.",
+      "requirements": "Optional: prepare 1–2 questions you’d like to ask."
+    }
+  ],
+  "registrations": []
+}
+

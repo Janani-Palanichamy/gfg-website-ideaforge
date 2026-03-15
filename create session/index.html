@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Create Session | Campus Sessions</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="role-faculty">
+  <!-- Faculty by default; change to role-student if needed -->
+
+  <header class="site-header">
+    <div class="container nav-container">
+      <a href="../index.html#home" class="brand">
+        <div class="brand-logo">
+          <img
+            src="../assets/gfg-rit-logo.png"
+            alt="GFG RIT logo"
+            onerror="this.style.display='none';this.nextElementSibling.style.display='flex';"
+          />
+          <div class="brand-logo-fallback" style="display: none">GFG</div>
+        </div>
+        <div class="brand-text">
+          <span class="brand-name">GFG RIT</span>
+          <span class="brand-tagline">Rajalakshmi Institute of Technology</span>
+        </div>
+      </a>
+
+      <button
+        class="nav-toggle"
+        type="button"
+        aria-label="Toggle navigation"
+        id="navToggle"
+      >
+        <div class="nav-toggle-box">
+          <span class="nav-toggle-line"></span>
+          <span class="nav-toggle-line"></span>
+          <span class="nav-toggle-line"></span>
+        </div>
+      </button>
+
+      <nav class="nav">
+        <ul class="nav-links" id="mainNav">
+          <li><a href="../index.html#home" class="nav-link">Home</a></li>
+          <li><a href="../index.html#about" class="nav-link">About</a></li>
+          <li><a href="../Community%20Dashboard/index.html" class="nav-link">Community Dashboard</a></li>
+          <li><a href="./index.html" class="nav-link nav-link-create active" aria-current="page">Create Session</a></li>
+          <li><a href="../Event%20View/index.html" class="nav-link nav-link-events">Event View</a></li>
+          <li><a href="#footer" class="nav-link">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-user">
+        <span class="role-pill role-pill-faculty">Faculty</span>
+        <div class="avatar">FS</div>
+      </div>
+    </div>
+  </header>
+
+  <main class="create-main">
+    <section class="create-header">
+      <div class="container create-header-container">
+        <div class="create-title-group">
+          <h1 class="create-title">Create a new session</h1>
+          <p class="create-subtitle">
+            Set up a workshop, lecture, office hours, or community event that students can discover and register for.
+          </p>
+        </div>
+        <div class="create-header-metadata">
+          <div class="create-badge">Faculty‑only workflow</div>
+          <div class="create-badge">Drafts auto‑saved (mock)</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="create-layout">
+      <div class="container create-grid">
+        <!-- Left column: main form -->
+        <section class="create-form-wrapper">
+          <form class="create-form" id="createSessionForm" novalidate>
+            <!-- Basic details -->
+            <div class="form-section">
+              <div class="form-section-header">
+                <h2 class="form-section-title">Session details</h2>
+                <p class="form-section-subtitle">
+                  Give your session a clear title, description, and basic information students will see first.
+                </p>
+              </div>
+
+              <div class="form-grid">
+                <div class="form-field full">
+                  <label for="title" class="form-label">Session title<span class="required">*</span></label>
+                  <input
+                    type="text"
+                    id="title"
+                    name="title"
+                    class="form-input"
+                    placeholder="e.g. Intro to Machine Learning for Non‑CS Majors"
+                    required
+                  />
+                  <p class="form-help-text">Use a title that’s specific and easy for students to scan.</p>
+                </div>
+
+                <div class="form-field full">
+                  <label for="description" class="form-label">Description<span class="required">*</span></label>
+                  <textarea
+                    id="description"
+                    name="description"
+                    class="form-textarea"
+                    rows="4"
+                    placeholder="Explain what the session covers, who it’s for, and what students will take away."
+                    required
+                  ></textarea>
+                </div>
+
+                <div class="form-field">
+                  <label for="type" class="form-label">Session type<span class="required">*</span></label>
+                  <select id="type" name="type" class="form-select" required>
+                    <option value="">Select a type</option>
+                    <option>Workshop</option>
+                    <option>Lecture / Talk</option>
+                    <option>Office hours</option>
+                    <option>Study group</option>
+                    <option>Community meetup</option>
+                  </select>
+                </div>
+
+                <div class="form-field">
+                  <label for="department" class="form-label">Department / unit</label>
+                  <input
+                    type="text"
+                    id="department"
+                    name="department"
+                    class="form-input"
+                    placeholder="e.g. Computer Science, Design, Career Services"
+                  />
+                </div>
+
+                <div class="form-field">
+                  <label for="tags" class="form-label">Tags</label>
+                  <input
+                    type="text"
+                    id="tags"
+                    name="tags"
+                    class="form-input"
+                    placeholder="e.g. AI, fundamentals, careers"
+                  />
+                  <p class="form-help-text">Comma‑separated topic keywords to improve discovery.</p>
+                </div>
+
+                <div class="form-field">
+                  <label for="audience" class="form-label">Intended audience</label>
+                  <select id="audience" name="audience" class="form-select">
+                    <option value="">Select audience</option>
+                    <option>Open to all students</option>
+                    <option>Specific course / cohort</option>
+                    <option>Graduate students</option>
+                    <option>Faculty & staff</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <!-- Schedule & format -->
+            <div class="form-section">
+              <div class="form-section-header">
+                <h2 class="form-section-title">Schedule & format</h2>
+                <p class="form-section-subtitle">
+                  Choose when and where the session will run so students can plan ahead.
+                </p>
+              </div>
+
+              <div class="form-grid">
+                <div class="form-field">
+                  <label for="date" class="form-label">Date<span class="required">*</span></label>
+                  <input type="date" id="date" name="date" class="form-input" required />
+                </div>
+
+                <div class="form-field">
+                  <label for="startTime" class="form-label">Start time<span class="required">*</span></label>
+                  <input type="time" id="startTime" name="startTime" class="form-input" required />
+                </div>
+
+                <div class="form-field">
+                  <label for="endTime" class="form-label">End time</label>
+                  <input type="time" id="endTime" name="endTime" class="form-input" />
+                </div>
+
+                <div class="form-field">
+                  <label class="form-label">Format<span class="required">*</span></label>
+                  <div class="radio-group">
+                    <label class="radio-option">
+                      <input type="radio" name="format" value="On campus" required />
+                      <span>On‑campus</span>
+                    </label>
+                    <label class="radio-option">
+                      <input type="radio" name="format" value="Online" />
+                      <span>Online</span>
+                    </label>
+                    <label class="radio-option">
+                      <input type="radio" name="format" value="Hybrid" />
+                      <span>Hybrid</span>
+                    </label>
+                  </div>
+                </div>
+
+                <div class="form-field full">
+                  <label for="location" class="form-label">Location / link<span class="required">*</span></label>
+                  <input
+                    type="text"
+                    id="location"
+                    name="location"
+                    class="form-input"
+                    placeholder="e.g. Room 3B, North Hall or meeting link"
+                    required
+                  />
+                  <p class="form-help-text">
+                    For online sessions, paste your meeting link; for on‑campus, include building and room.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Capacity & settings -->
+            <div class="form-section">
+              <div class="form-section-header">
+                <h2 class="form-section-title">Capacity & settings</h2>
+                <p class="form-section-subtitle">
+                  Control how many students can join and whether registration is required.
+                </p>
+              </div>
+
+              <div class="form-grid">
+                <div class="form-field">
+                  <label for="capacity" class="form-label">Max capacity</label>
+                  <input
+                    type="number"
+                    id="capacity"
+                    name="capacity"
+                    class="form-input"
+                    min="1"
+                    placeholder="e.g. 40"
+                  />
+                  <p class="form-help-text">Leave blank for no explicit limit.</p>
+                </div>
+
+                <div class="form-field">
+                  <label class="form-label">Registration</label>
+                  <div class="radio-group">
+                    <label class="radio-option">
+                      <input type="radio" name="registration" value="Required" checked />
+                      <span>Required</span>
+                    </label>
+                    <label class="radio-option">
+                      <input type="radio" name="registration" value="Optional" />
+                      <span>Optional</span>
+                    </label>
+                    <label class="radio-option">
+                      <input type="radio" name="registration" value="Drop-in" />
+                      <span>Drop‑in allowed</span>
+                    </label>
+                  </div>
+                </div>
+
+                <div class="form-field full">
+                  <label for="resources" class="form-label">Resources / links</label>
+                  <textarea
+                    id="resources"
+                    name="resources"
+                    class="form-textarea"
+                    rows="3"
+                    placeholder="Share slides, readings, or tools students should review before or after the session."
+                  ></textarea>
+                </div>
+              </div>
+            </div>
+
+            <!-- Actions -->
+            <div class="form-actions">
+              <div class="form-actions-left">
+                <button type="submit" class="btn btn-primary">Publish session</button>
+                <button type="button" class="btn btn-secondary" id="saveDraftBtn">Save as draft</button>
+                <button type="button" class="btn btn-outline">Cancel</button>
+              </div>
+              <p class="form-status" id="formStatus" aria-live="polite"></p>
+            </div>
+          </form>
+        </section>
+
+        <!-- Right column: summary preview -->
+        <aside class="create-preview">
+          <div class="preview-section">
+            <h2 class="preview-title">Session preview</h2>
+            <p class="preview-subtitle">
+              As you fill out the form, this summary mirrors how students will see your session.
+            </p>
+
+            <div class="preview-card" id="previewCard">
+              <div class="preview-header">
+                <span class="preview-date" id="previewDate">Date TBD · Time TBD</span>
+                <span class="event-status event-status-upcoming">Draft</span>
+              </div>
+              <h3 class="preview-session-title" id="previewTitle">
+                Your session title will appear here
+              </h3>
+              <p class="preview-meta" id="previewMeta">
+                Format · Location · Department
+              </p>
+              <p class="preview-description" id="previewDescription">
+                Use the description field to quickly tell students why this session matters, what they’ll learn, and how to prepare.
+              </p>
+              <div class="preview-footer">
+                <span class="preview-capacity" id="previewCapacity">Capacity: not set</span>
+                <span class="preview-registration" id="previewRegistration">Registration: Required</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="preview-section preview-hint">
+            <h2 class="preview-title">Hints for great sessions</h2>
+            <ul class="preview-list">
+              <li>Use action‑oriented titles and specific outcomes.</li>
+              <li>Keep descriptions short but concrete.</li>
+              <li>Choose times that avoid major course conflicts where possible.</li>
+            </ul>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-container" id="footer">
+      <div class="footer-left">
+        <span class="footer-brand">GFG RIT</span>
+        <span class="footer-text">
+          Nidhin · Club lead · GFG RIT · Phone: 7558124869
+        </span>
+      </div>
+      <div class="footer-links">
+        <a href="#" class="footer-link">Privacy</a>
+        <a href="#" class="footer-link">Terms</a>
+        <a href="#" class="footer-link">Support</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Events View | Campus Sessions</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="role-student">
+  <!-- Change body class to role-faculty for faculty view -->
+
+  <header class="site-header">
+    <div class="container nav-container">
+      <a href="../index.html#home" class="brand">
+        <div class="brand-logo">
+          <img
+            src="../assets/gfg-rit-logo.png"
+            alt="GFG RIT logo"
+            onerror="this.style.display='none';this.nextElementSibling.style.display='flex';"
+          />
+          <div class="brand-logo-fallback" style="display: none">GFG</div>
+        </div>
+        <div class="brand-text">
+          <span class="brand-name">GFG RIT</span>
+          <span class="brand-tagline">Rajalakshmi Institute of Technology</span>
+        </div>
+      </a>
+
+      <button
+        class="nav-toggle"
+        type="button"
+        aria-label="Toggle navigation"
+        id="navToggle"
+      >
+        <div class="nav-toggle-box">
+          <span class="nav-toggle-line"></span>
+          <span class="nav-toggle-line"></span>
+          <span class="nav-toggle-line"></span>
+        </div>
+      </button>
+
+      <nav class="nav">
+        <ul class="nav-links" id="mainNav">
+          <li><a href="../index.html#home" class="nav-link">Home</a></li>
+          <li><a href="../index.html#about" class="nav-link">About</a></li>
+          <li><a href="../Community%20Dashboard/index.html" class="nav-link">Community Dashboard</a></li>
+          <li><a href="../create%20session/index.html" class="nav-link nav-link-create">Create Session</a></li>
+          <li><a href="#" class="nav-link active" aria-current="page">Event View</a></li>
+          <li><a href="#footer" class="nav-link">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-user">
+        <span class="role-pill role-pill-student">Student</span>
+        <div class="avatar">SJ</div>
+      </div>
+    </div>
+  </header>
+
+  <main class="events-main">
+    <!-- Header / Summary -->
+    <section class="events-header">
+      <div class="container events-header-container">
+        <div class="events-title-group">
+          <h1 class="events-title">Events View</h1>
+          <p class="events-subtitle">
+            Browse upcoming workshops, lectures, and community sessions across your campus in one place.
+          </p>
+        </div>
+        <div class="events-header-stats">
+          <div class="events-stat">
+            <span class="events-stat-label">Upcoming this week</span>
+            <span class="events-stat-value">18</span>
+          </div>
+          <div class="events-stat">
+            <span class="events-stat-label">Today</span>
+            <span class="events-stat-value">4</span>
+          </div>
+          <div class="events-stat">
+            <span class="events-stat-label">Saved</span>
+            <span class="events-stat-value">6</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Filters + layout -->
+    <section class="events-layout">
+      <div class="container events-grid">
+        <!-- Left: filters -->
+        <aside class="events-sidebar">
+          <div class="events-sidebar-section">
+            <h2 class="sidebar-title">Filters</h2>
+
+            <div class="sidebar-group">
+              <span class="sidebar-label">Time</span>
+              <div class="chip-row">
+                <button class="chip chip-active">All</button>
+                <button class="chip">Today</button>
+                <button class="chip">This week</button>
+                <button class="chip">This month</button>
+              </div>
+            </div>
+
+            <div class="sidebar-group">
+              <span class="sidebar-label">Format</span>
+              <div class="chip-column">
+                <button class="chip chip-soft">On‑campus</button>
+                <button class="chip chip-soft">Online</button>
+                <button class="chip chip-soft">Hybrid</button>
+              </div>
+            </div>
+
+            <div class="sidebar-group">
+              <span class="sidebar-label">Host</span>
+              <label class="filter-checkbox">
+                <input type="checkbox" checked />
+                <span>Faculty</span>
+              </label>
+              <label class="filter-checkbox">
+                <input type="checkbox" checked />
+                <span>Student‑led</span>
+              </label>
+              <label class="filter-checkbox">
+                <input type="checkbox" />
+                <span>Career services</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="events-sidebar-section events-sidebar-section-muted">
+            <h2 class="sidebar-title">Quick shortcuts</h2>
+            <ul class="sidebar-links">
+              <li><a href="#" class="sidebar-link">My registered events</a></li>
+              <li><a href="#" class="sidebar-link">Recommended for you</a></li>
+              <li><a href="#" class="sidebar-link">Recorded sessions</a></li>
+            </ul>
+          </div>
+        </aside>
+
+        <!-- Right: list + detail -->
+        <section class="events-panel">
+          <!-- Search & controls -->
+          <div class="events-toolbar">
+            <div class="search-wrapper">
+              <span class="search-icon">🔍</span>
+              <input
+                type="text"
+                class="search-input"
+                placeholder="Search events, hosts, or topics..."
+              />
+            </div>
+            <div class="toolbar-actions">
+              <button class="btn btn-outline toolbar-btn">Sort by time</button>
+              <button class="btn btn-secondary toolbar-btn">Only saved</button>
+            </div>
+          </div>
+
+          <!-- Tabs -->
+          <div class="events-tabs">
+            <button class="events-tab active" data-view="all">All</button>
+            <button class="events-tab" data-view="today">Today</button>
+            <button class="events-tab" data-view="saved">Saved</button>
+          </div>
+
+          <!-- Two-column content: list + detail -->
+          <div class="events-two-column">
+            <!-- List -->
+            <div class="events-list" id="eventsList">
+              <article class="event-card active" data-event-id="1">
+                <div class="event-card-header">
+                  <div class="event-time-group">
+                    <span class="event-date">Today · 4:00 PM</span>
+                    <span class="event-location event-location-online">Online</span>
+                  </div>
+                  <span class="event-status event-status-upcoming">Upcoming</span>
+                </div>
+                <h3 class="event-title">AI in Education: Hands-on Workshop</h3>
+                <p class="event-meta">
+                  Hosted by Dr. Smith · Computer Science · 90 min
+                </p>
+                <div class="event-footer">
+                  <span class="event-attendance">42 students registered</span>
+                  <button class="btn btn-primary btn-small">View details</button>
+                </div>
+              </article>
+
+              <article class="event-card" data-event-id="2">
+                <div class="event-card-header">
+                  <div class="event-time-group">
+                    <span class="event-date">Thu · 2:30 PM</span>
+                    <span class="event-location event-location-campus">Room 3B · North Hall</span>
+                  </div>
+                  <span class="event-status event-status-featured">Featured</span>
+                </div>
+                <h3 class="event-title">Data Science Lab: Intro to Regression</h3>
+                <p class="event-meta">
+                  Faculty & TA‑led · Statistics Department · 2 hrs
+                </p>
+                <div class="event-footer">
+                  <span class="event-attendance">Limited seats · 8 left</span>
+                  <button class="btn btn-secondary btn-small">Save</button>
+                </div>
+              </article>
+
+              <article class="event-card" data-event-id="3">
+                <div class="event-card-header">
+                  <div class="event-time-group">
+                    <span class="event-date">Fri · 6:00 PM</span>
+                    <span class="event-location event-location-hybrid">Hybrid</span>
+                  </div>
+                  <span class="event-status event-status-community">Community</span>
+                </div>
+                <h3 class="event-title">UX Guild: Portfolio Review Night</h3>
+                <p class="event-meta">
+                  Student‑led · Design School · 60 min
+                </p>
+                <div class="event-footer">
+                  <span class="event-attendance">Open · 35 spots</span>
+                  <button class="btn btn-secondary btn-small">Register</button>
+                </div>
+              </article>
+
+              <article class="event-card" data-event-id="4">
+                <div class="event-card-header">
+                  <div class="event-time-group">
+                    <span class="event-date">Mon · 11:00 AM</span>
+                    <span class="event-location event-location-campus">Main Auditorium</span>
+                  </div>
+                  <span class="event-status event-status-special">Guest talk</span>
+                </div>
+                <h3 class="event-title">Alumni AMA: Careers in Product</h3>
+                <p class="event-meta">
+                  Career services · Cross‑campus · 75 min
+                </p>
+                <div class="event-footer">
+                  <span class="event-attendance">Expected · 120 attendees</span>
+                  <button class="btn btn-primary btn-small">Get pass</button>
+                </div>
+              </article>
+            </div>
+
+            <!-- Detail panel -->
+            <div class="event-detail" id="eventDetail">
+              <div class="event-detail-header">
+                <span class="event-detail-chip">Selected event</span>
+                <span class="event-detail-status event-status-upcoming">Upcoming</span>
+              </div>
+              <h2 class="event-detail-title">AI in Education: Hands-on Workshop</h2>
+              <p class="event-detail-meta">
+                Today · 4:00 PM — 5:30 PM · Online · Hosted by Dr. Smith (Computer Science)
+              </p>
+              <p class="event-detail-description">
+                Explore practical examples of how machine learning is being used to personalize learning,
+                support instructors, and analyze academic outcomes. This 90‑minute session includes a short talk,
+                live demos, and a guided hands‑on exercise using open datasets.
+              </p>
+
+              <div class="event-detail-grid">
+                <div class="event-detail-block">
+                  <h3 class="event-detail-heading">Agenda</h3>
+                  <ul class="event-detail-list">
+                    <li>Welcome & overview (10 min)</li>
+                    <li>Live demo: models in the classroom (25 min)</li>
+                    <li>Hands‑on exercise in small groups (40 min)</li>
+                    <li>Q&A and resources (15 min)</li>
+                  </ul>
+                </div>
+                <div class="event-detail-block">
+                  <h3 class="event-detail-heading">Who should attend</h3>
+                  <p class="event-detail-text">
+                    Students interested in AI, education, or data science, and faculty exploring new teaching tools.
+                  </p>
+                  <h3 class="event-detail-heading">What you’ll need</h3>
+                  <p class="event-detail-text">
+                    A laptop and basic familiarity with Python or any data‑analysis tool is helpful but not required.
+                  </p>
+                </div>
+              </div>
+
+              <div class="event-detail-actions">
+                <button class="btn btn-primary">Register for this event</button>
+                <button class="btn btn-outline">Save for later</button>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-container" id="footer">
+      <div class="footer-left">
+        <span class="footer-brand">GFG RIT</span>
+        <span class="footer-text">
+          Nidhin · Club lead · GFG RIT · Phone: 7558124869
+        </span>
+      </div>
+      <div class="footer-links">
+        <a href="#" class="footer-link">Privacy</a>
+        <a href="#" class="footer-link">Terms</a>
+        <a href="#" class="footer-link">Support</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

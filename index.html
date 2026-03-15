@@ -1,0 +1,1156 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>GFG RIT Chennai | Campus Body</title>
+    <style>
+      :root {
+        --gfg-green: #2f8d46;
+        --gfg-green-dark: #1f6f35;
+        --gfg-green-soft: #e6f5eb;
+        --bg-soft: #f7faf9;
+        --text-main: #0f172a;
+        --text-muted: #64748b;
+        --card-border: #e2e8f0;
+        --shadow-soft: 0 18px 40px rgba(15, 23, 42, 0.08);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        font-family: system-ui, -apple-system, Segoe UI, sans-serif;
+        color: var(--text-main);
+        background: #ffffff;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      img {
+        max-width: 100%;
+        display: block;
+      }
+
+      .page {
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .container {
+        width: 100%;
+        max-width: 1120px;
+        margin: 0 auto;
+        padding: 0 20px;
+      }
+
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 0.7rem 1.6rem;
+        border-radius: 999px;
+        border: none;
+        font-size: 0.95rem;
+        font-weight: 600;
+        cursor: pointer;
+        gap: 0.4rem;
+        transition: transform 0.15s ease, box-shadow 0.15s ease,
+          background 0.15s ease, color 0.15s ease;
+        white-space: nowrap;
+      }
+
+      .btn-primary {
+        background: linear-gradient(135deg, var(--gfg-green), #35a852);
+        color: #ffffff;
+        box-shadow: 0 14px 30px rgba(47, 141, 70, 0.35);
+      }
+
+      .btn-primary:hover {
+        background: linear-gradient(135deg, var(--gfg-green-dark), #238a3c);
+        transform: translateY(-1px);
+        box-shadow: 0 18px 40px rgba(31, 111, 53, 0.45);
+      }
+
+      .btn-outline {
+        background: transparent;
+        border: 1px solid rgba(47, 141, 70, 0.4);
+        color: var(--gfg-green-dark);
+      }
+
+      .btn-outline:hover {
+        background: rgba(47, 141, 70, 0.05);
+        border-color: var(--gfg-green-dark);
+        transform: translateY(-1px);
+      }
+
+      /* Header / Navbar */
+      .site-header {
+        position: sticky;
+        top: 0;
+        z-index: 40;
+        backdrop-filter: blur(14px);
+        background: rgba(255, 255, 255, 0.92);
+        border-bottom: 1px solid rgba(226, 232, 240, 0.9);
+      }
+
+      .nav-bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0.65rem 0;
+        gap: 1rem;
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 0.7rem;
+      }
+
+      .brand-logo {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        background: radial-gradient(circle at 30% 20%, #ffffff 0, #e6f5eb 45%, #c5ebd2 100%);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border: 1px solid rgba(148, 163, 184, 0.5);
+        overflow: hidden;
+      }
+
+      .brand-logo img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      .brand-logo-fallback {
+        font-weight: 800;
+        font-size: 0.8rem;
+        color: var(--gfg-green-dark);
+        letter-spacing: 0.05em;
+      }
+
+      .brand-text {
+        display: flex;
+        flex-direction: column;
+        line-height: 1.1;
+      }
+
+      .brand-name {
+        font-weight: 700;
+        font-size: 1.05rem;
+        color: var(--gfg-green-dark);
+      }
+
+      .brand-tagline {
+        font-size: 0.78rem;
+        color: var(--text-muted);
+      }
+
+      .nav-links {
+        display: flex;
+        align-items: center;
+        gap: 1.2rem;
+        list-style: none;
+        margin: 0;
+        padding: 0;
+      }
+
+      .nav-link {
+        font-size: 0.9rem;
+        font-weight: 500;
+        color: #0f172a;
+        padding: 0.4rem 0.1rem;
+        position: relative;
+      }
+
+      .nav-link::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        bottom: 0;
+        width: 0;
+        height: 2px;
+        border-radius: 999px;
+        background: linear-gradient(90deg, var(--gfg-green), var(--gfg-green-dark));
+        transition: width 0.18s ease;
+      }
+
+      .nav-link:hover::after,
+      .nav-link.active::after {
+        width: 100%;
+      }
+
+      .nav-toggle {
+        display: none;
+        border: none;
+        background: transparent;
+        cursor: pointer;
+        padding: 0.35rem;
+        border-radius: 999px;
+      }
+
+      .nav-toggle-box {
+        width: 22px;
+        height: 14px;
+        position: relative;
+      }
+
+      .nav-toggle-line {
+        position: absolute;
+        left: 0;
+        right: 0;
+        height: 2px;
+        border-radius: 999px;
+        background: #0f172a;
+        transition: transform 0.16s ease, opacity 0.16s ease, top 0.16s ease,
+          bottom 0.16s ease;
+      }
+
+      .nav-toggle-line:nth-child(1) {
+        top: 0;
+      }
+      .nav-toggle-line:nth-child(2) {
+        top: 6px;
+      }
+      .nav-toggle-line:nth-child(3) {
+        bottom: 0;
+      }
+
+      .nav-open .nav-toggle-line:nth-child(1) {
+        top: 6px;
+        transform: rotate(45deg);
+      }
+      .nav-open .nav-toggle-line:nth-child(2) {
+        opacity: 0;
+      }
+      .nav-open .nav-toggle-line:nth-child(3) {
+        bottom: 6px;
+        transform: rotate(-45deg);
+      }
+
+      .nav-cta {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+      }
+
+      .nav-cta-pill {
+        padding: 0.25rem 0.7rem;
+        border-radius: 999px;
+        background: rgba(47, 141, 70, 0.08);
+        border: 1px solid rgba(47, 141, 70, 0.18);
+        font-size: 0.78rem;
+        font-weight: 600;
+        color: var(--gfg-green-dark);
+        white-space: nowrap;
+      }
+
+      /* Hero */
+      .hero {
+        background: radial-gradient(circle at top left, #e9f8ee 0, #f8fffb 45%, #ffffff 100%);
+        padding: 3.2rem 0 3.6rem;
+        border-bottom: 1px solid #e2e8f0;
+      }
+
+      .hero-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+        gap: 2.6rem;
+        align-items: center;
+      }
+
+      .hero-kicker {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.4rem;
+        padding: 0.18rem 0.6rem;
+        border-radius: 999px;
+        background: rgba(47, 141, 70, 0.06);
+        border: 1px solid rgba(47, 141, 70, 0.25);
+        font-size: 0.78rem;
+        color: var(--gfg-green-dark);
+        margin-bottom: 0.8rem;
+      }
+
+      .hero-kicker-dot {
+        width: 7px;
+        height: 7px;
+        border-radius: 999px;
+        background: var(--gfg-green);
+      }
+
+      .hero-title {
+        font-size: clamp(2rem, 3vw, 2.5rem);
+        line-height: 1.2;
+        margin: 0 0 0.7rem;
+        color: #022c22;
+      }
+
+      .hero-title span {
+        color: var(--gfg-green-dark);
+      }
+
+      .hero-subtitle {
+        margin: 0 0 1.4rem;
+        font-size: 0.98rem;
+        line-height: 1.7;
+        color: var(--text-muted);
+        max-width: 34rem;
+      }
+
+      .hero-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.8rem;
+        align-items: center;
+        margin-bottom: 1.3rem;
+      }
+
+      .hero-note {
+        font-size: 0.85rem;
+        color: var(--text-muted);
+      }
+
+      .hero-note b {
+        color: var(--gfg-green-dark);
+      }
+
+      .hero-highlight {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 1rem;
+        margin-top: 1.8rem;
+        max-width: 420px;
+      }
+
+      .hero-stat {
+        padding: 0.75rem 0.9rem;
+        border-radius: 0.9rem;
+        background: #ffffff;
+        box-shadow: 0 10px 26px rgba(15, 23, 42, 0.06);
+        border: 1px solid rgba(226, 232, 240, 0.9);
+      }
+
+      .hero-stat-label {
+        font-size: 0.76rem;
+        color: var(--text-muted);
+        margin-bottom: 0.25rem;
+      }
+
+      .hero-stat-value {
+        font-size: 0.95rem;
+        font-weight: 700;
+        color: var(--gfg-green-dark);
+      }
+
+      .hero-card {
+        border-radius: 1.2rem;
+        background: radial-gradient(circle at 0 0, #ffffff 0, #e2f6ea 48%, #d7f3e3 100%);
+        padding: 1.5rem 1.6rem;
+        box-shadow: var(--shadow-soft);
+        border: 1px solid rgba(148, 163, 184, 0.35);
+      }
+
+      .hero-card-tag {
+        display: inline-flex;
+        align-items: center;
+        padding: 0.18rem 0.6rem;
+        border-radius: 999px;
+        background: rgba(15, 23, 42, 0.03);
+        border: 1px solid rgba(15, 23, 42, 0.06);
+        font-size: 0.75rem;
+        color: #0f172a;
+        margin-bottom: 0.75rem;
+      }
+
+      .hero-card-title {
+        font-size: 1.05rem;
+        margin: 0 0 0.4rem;
+        color: #022c22;
+      }
+
+      .hero-card-text {
+        margin: 0 0 0.9rem;
+        font-size: 0.9rem;
+        color: var(--text-muted);
+        line-height: 1.6;
+      }
+
+      .hero-card-list {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        display: grid;
+        gap: 0.6rem;
+        font-size: 0.86rem;
+        color: #0f172a;
+      }
+
+      .hero-card-list li {
+        display: flex;
+        align-items: flex-start;
+        gap: 0.45rem;
+      }
+
+      .hero-card-bullet {
+        margin-top: 0.28rem;
+        width: 9px;
+        height: 9px;
+        border-radius: 999px;
+        background: linear-gradient(135deg, var(--gfg-green), var(--gfg-green-dark));
+        flex-shrink: 0;
+      }
+
+      /* Sections */
+      main {
+        flex: 1 1 auto;
+      }
+
+      section {
+        padding: 3rem 0;
+      }
+
+      .section-header {
+        text-align: left;
+        max-width: 640px;
+        margin-bottom: 2.1rem;
+      }
+
+      .section-kicker {
+        font-size: 0.78rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.09em;
+        color: var(--gfg-green-dark);
+        margin-bottom: 0.4rem;
+      }
+
+      .section-title {
+        font-size: 1.5rem;
+        margin: 0 0 0.5rem;
+        color: #022c22;
+      }
+
+      .section-subtitle {
+        margin: 0;
+        font-size: 0.95rem;
+        color: var(--text-muted);
+        line-height: 1.7;
+      }
+
+      .section-alt-bg {
+        background: var(--bg-soft);
+      }
+
+      .about-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1.5fr) minmax(0, 1.1fr);
+        gap: 2.2rem;
+        align-items: flex-start;
+      }
+
+      .about-text {
+        font-size: 0.96rem;
+        line-height: 1.8;
+        color: var(--text-muted);
+      }
+
+      .about-card {
+        background: #ffffff;
+        border-radius: 1rem;
+        border: 1px solid var(--card-border);
+        box-shadow: var(--shadow-soft);
+        padding: 1.4rem 1.5rem;
+      }
+
+      .about-card-title {
+        font-size: 1rem;
+        margin: 0 0 0.4rem;
+        color: #022c22;
+      }
+
+      .about-card-text {
+        font-size: 0.9rem;
+        color: var(--text-muted);
+        margin: 0 0 0.7rem;
+      }
+
+      .about-meta {
+        display: grid;
+        gap: 0.6rem;
+        font-size: 0.86rem;
+        color: #0f172a;
+      }
+
+      .about-meta-row {
+        display: flex;
+        justify-content: space-between;
+        gap: 1rem;
+      }
+
+      .about-meta-label {
+        color: var(--text-muted);
+      }
+
+      .about-meta-value {
+        font-weight: 600;
+      }
+
+      .mission-vision-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1.7rem;
+      }
+
+      .mv-card {
+        background: #ffffff;
+        border-radius: 1rem;
+        padding: 1.5rem 1.6rem;
+        border: 1px solid var(--card-border);
+        box-shadow: var(--shadow-soft);
+        position: relative;
+        overflow: hidden;
+      }
+
+      .mv-label {
+        font-size: 0.8rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.09em;
+        color: var(--gfg-green-dark);
+        margin-bottom: 0.5rem;
+      }
+
+      .mv-title {
+        font-size: 1.15rem;
+        margin: 0 0 0.5rem;
+        color: #022c22;
+      }
+
+      .mv-text {
+        font-size: 0.95rem;
+        line-height: 1.8;
+        color: var(--text-muted);
+        margin: 0;
+      }
+
+      .mv-accent {
+        position: absolute;
+        right: -32px;
+        bottom: -32px;
+        width: 120px;
+        height: 120px;
+        border-radius: 999px;
+        background: radial-gradient(circle at 30% 20%, rgba(47, 141, 70, 0.2), transparent 60%);
+      }
+
+      .activities-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 1.5rem;
+      }
+
+      .activity-card {
+        background: #ffffff;
+        border-radius: 1rem;
+        padding: 1.4rem 1.5rem;
+        border: 1px solid rgba(226, 232, 240, 0.9);
+        box-shadow: 0 16px 32px rgba(15, 23, 42, 0.06);
+        transition: transform 0.16s ease, box-shadow 0.16s ease,
+          border-color 0.16s ease, background 0.16s ease;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .activity-card::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          135deg,
+          rgba(47, 141, 70, 0.06),
+          rgba(31, 111, 53, 0.02)
+        );
+        opacity: 0;
+        transition: opacity 0.16s ease;
+        pointer-events: none;
+      }
+
+      .activity-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 22px 50px rgba(15, 23, 42, 0.12);
+        border-color: rgba(47, 141, 70, 0.5);
+      }
+
+      .activity-card:hover::before {
+        opacity: 1;
+      }
+
+      .activity-icon {
+        width: 34px;
+        height: 34px;
+        border-radius: 0.9rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 0.8rem;
+        background: rgba(47, 141, 70, 0.07);
+        color: var(--gfg-green-dark);
+        font-size: 1.15rem;
+      }
+
+      .activity-title {
+        font-size: 0.98rem;
+        margin: 0 0 0.4rem;
+        color: #022c22;
+      }
+
+      .activity-text {
+        font-size: 0.9rem;
+        line-height: 1.6;
+        color: var(--text-muted);
+        margin: 0;
+      }
+
+      .cta-strip {
+        margin-top: 2.4rem;
+        border-radius: 1rem;
+        padding: 1.4rem 1.6rem;
+        background: linear-gradient(135deg, var(--gfg-green), var(--gfg-green-dark));
+        color: #ffffff;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1.4rem;
+        flex-wrap: wrap;
+      }
+
+      .cta-strip-title {
+        margin: 0 0 0.2rem;
+        font-size: 1.05rem;
+      }
+
+      .cta-strip-text {
+        margin: 0;
+        font-size: 0.9rem;
+        opacity: 0.95;
+      }
+
+      .cta-strip-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.6rem;
+      }
+
+      .btn-light {
+        background: #ffffff;
+        color: var(--gfg-green-dark);
+        box-shadow: 0 10px 22px rgba(15, 23, 42, 0.18);
+      }
+
+      .btn-light:hover {
+        background: #f1f5f9;
+        transform: translateY(-1px);
+      }
+
+      /* Footer */
+      .site-footer {
+        border-top: 1px solid #e2e8f0;
+        background: #ffffff;
+      }
+
+      .footer-inner {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        padding: 1.3rem 0 1.5rem;
+        font-size: 0.86rem;
+        color: var(--text-muted);
+      }
+
+      .footer-brand {
+        font-weight: 600;
+        color: #022c22;
+      }
+
+      .footer-links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1rem;
+      }
+
+      .footer-link {
+        color: var(--text-muted);
+      }
+
+      .footer-link:hover {
+        color: var(--gfg-green-dark);
+      }
+
+      /* Responsive */
+      @media (max-width: 900px) {
+        .hero-grid {
+          grid-template-columns: minmax(0, 1.1fr);
+        }
+
+        .hero-card {
+          order: -1;
+        }
+
+        .about-grid {
+          grid-template-columns: minmax(0, 1fr);
+        }
+
+        .activities-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+
+      @media (max-width: 768px) {
+        .nav-toggle {
+          display: inline-flex;
+        }
+
+        .nav-links {
+          position: fixed;
+          inset-inline: 0;
+          top: 56px;
+          background: rgba(255, 255, 255, 0.98);
+          border-bottom: 1px solid #e2e8f0;
+          flex-direction: column;
+          padding: 0.8rem 1.4rem 1.2rem;
+          gap: 0.4rem;
+          transform: translateY(-120%);
+          opacity: 0;
+          pointer-events: none;
+          transition: transform 0.18s ease, opacity 0.18s ease;
+        }
+
+        .nav-open .nav-links {
+          transform: translateY(0);
+          opacity: 1;
+          pointer-events: auto;
+        }
+
+        .nav-cta {
+          display: none;
+        }
+
+        .hero {
+          padding: 2.4rem 0 2.8rem;
+        }
+
+        .hero-highlight {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          max-width: none;
+        }
+
+        .mission-vision-grid {
+          grid-template-columns: minmax(0, 1fr);
+        }
+
+        .activities-grid {
+          grid-template-columns: minmax(0, 1fr);
+        }
+
+        section {
+          padding: 2.4rem 0;
+        }
+      }
+
+      @media (max-width: 480px) {
+        .hero-highlight {
+          grid-template-columns: minmax(0, 1fr);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="page">
+      <header class="site-header">
+        <div class="container">
+          <div class="nav-bar" id="top">
+            <a href="#home" class="brand">
+              <div class="brand-logo">
+                <!-- If you place gfg-rit-logo.png into /assets, it will be shown here -->
+                <img
+                  src="assets/gfg-rit-logo.png"
+                  alt="GFG RIT logo"
+                  onerror="this.style.display='none';this.nextElementSibling.style.display='flex';"
+                />
+                <div class="brand-logo-fallback" style="display: none">GFG</div>
+              </div>
+              <div class="brand-text">
+                <span class="brand-name">GFG RIT</span>
+                <span class="brand-tagline">Rajalakshmi Institute of Technology</span>
+              </div>
+            </a>
+
+            <button
+              class="nav-toggle"
+              type="button"
+              aria-label="Toggle navigation"
+              id="navToggle"
+            >
+              <div class="nav-toggle-box">
+                <span class="nav-toggle-line"></span>
+                <span class="nav-toggle-line"></span>
+                <span class="nav-toggle-line"></span>
+              </div>
+            </button>
+
+            <nav class="nav-cta">
+              <span class="nav-cta-pill">GeeksforGeeks Campus Body</span>
+              <a href="#activities" class="btn btn-outline">View activities</a>
+            </nav>
+
+            <ul class="nav-links" id="mainNav">
+              <li><a href="#home" class="nav-link active">Home</a></li>
+              <li><a href="#about" class="nav-link">About</a></li>
+              <li>
+                <a
+                  href="./Community%20Dashboard/index.html"
+                  class="nav-link"
+                  >Community Dashboard</a
+                >
+              </li>
+              <li>
+                <a href="./Event%20View/index.html" class="nav-link"
+                  >Event View</a
+                >
+              </li>
+              <li><a href="#contact" class="nav-link">Contact</a></li>
+            </ul>
+          </div>
+        </div>
+      </header>
+
+      <main>
+        <!-- Hero / Home -->
+        <section class="hero" id="home">
+          <div class="container hero-grid">
+            <div>
+              <div class="hero-kicker">
+                <span class="hero-kicker-dot"></span>
+                Official GeeksforGeeks Campus Body · RIT Chennai
+              </div>
+              <h1 class="hero-title">
+                GeeksforGeeks Campus Body –
+                <span>Rajalakshmi Institute of Technology</span>
+              </h1>
+              <p class="hero-subtitle">
+                Empowering students with strong coding fundamentals, Data
+                Structures &amp; Algorithms expertise, and structured interview
+                preparation to become industry‑ready software professionals.
+              </p>
+
+              <div class="hero-actions">
+                <a href="#activities" class="btn btn-primary"
+                  >Join the Community</a
+                >
+                <a
+                  href="./Community%20Dashboard/index.html"
+                  class="btn btn-outline"
+                  >Open Community Dashboard</a
+                >
+              </div>
+              <p class="hero-note">
+                <b>Open to all branches</b> – from first‑year beginners to final‑year
+                placement aspirants.
+              </p>
+
+              <div class="hero-highlight">
+                <div class="hero-stat">
+                  <div class="hero-stat-label">Focus</div>
+                  <div class="hero-stat-value">DSA &amp; Problem Solving</div>
+                </div>
+                <div class="hero-stat">
+                  <div class="hero-stat-label">Activities</div>
+                  <div class="hero-stat-value">Contests · Sessions</div>
+                </div>
+                <div class="hero-stat">
+                  <div class="hero-stat-label">Goal</div>
+                  <div class="hero-stat-value">Internships &amp; Placements</div>
+                </div>
+              </div>
+            </div>
+
+            <aside class="hero-card" aria-label="Campus body overview">
+              <div class="hero-card-tag">Why a GFG Campus Body at RIT?</div>
+              <h2 class="hero-card-title">Structured coding journey on campus</h2>
+              <p class="hero-card-text">
+                Learn core CS concepts, apply them through practice, and stay
+                guided for internships and placements with the GeeksforGeeks
+                ecosystem.
+              </p>
+              <ul class="hero-card-list">
+                <li>
+                  <span class="hero-card-bullet"></span>
+                  <span>Guided practice of DSA &amp; problem‑solving tracks.</span>
+                </li>
+                <li>
+                  <span class="hero-card-bullet"></span>
+                  <span>Regular coding contests, hackathons, and peer learning.</span>
+                </li>
+                <li>
+                  <span class="hero-card-bullet"></span>
+                  <span>Interview preparation aligned with top tech companies.</span>
+                </li>
+              </ul>
+            </aside>
+          </div>
+        </section>
+
+        <!-- About -->
+        <section id="about">
+          <div class="container">
+            <header class="section-header">
+              <div class="section-kicker">About the campus body</div>
+              <h2 class="section-title">Learn, practice, and grow with GeeksforGeeks</h2>
+              <p class="section-subtitle">
+                GeeksforGeeks is one of the most widely used platforms to learn
+                computer science fundamentals, master Data Structures &amp;
+                Algorithms, and prepare for technical interviews through
+                high‑quality content and practice problems.
+              </p>
+            </header>
+
+            <div class="about-grid">
+              <div class="about-text">
+                <p>
+                  Through the <b>GeeksforGeeks Campus Body at RIT Chennai</b>,
+                  students get a structured path to improve their programming
+                  skills, starting from basic coding to advanced DSA and system
+                  design topics.
+                </p>
+                <p>
+                  Regular sessions, coding contests, and peer‑learning circles
+                  ensure that every interested student can steadily grow, build
+                  confidence, and be well‑prepared for <b>internships, product
+                  roles, and placement drives</b>.
+                </p>
+              </div>
+
+              <aside class="about-card" aria-label="Campus body quick facts">
+                <h3 class="about-card-title">RIT GeeksforGeeks Campus Body</h3>
+                <p class="about-card-text">
+                  A student‑driven technical community guided by faculty
+                  mentors and powered by GeeksforGeeks resources.
+                </p>
+                <div class="about-meta">
+                  <div class="about-meta-row">
+                    <span class="about-meta-label">Institution</span>
+                    <span class="about-meta-value">Rajalakshmi Institute of Technology</span>
+                  </div>
+                  <div class="about-meta-row">
+                    <span class="about-meta-label">Focus Areas</span>
+                    <span class="about-meta-value">Coding · DSA · Interview Prep</span>
+                  </div>
+                  <div class="about-meta-row">
+                    <span class="about-meta-label">Mode</span>
+                    <span class="about-meta-value">On‑campus &amp; online sessions</span>
+                  </div>
+                </div>
+              </aside>
+            </div>
+          </div>
+        </section>
+
+        <!-- Mission & Vision -->
+        <section class="section-alt-bg">
+          <div class="container">
+            <div class="mission-vision-grid">
+              <article class="mv-card">
+                <div class="mv-label">Mission</div>
+                <h3 class="mv-title">Build a strong programming culture</h3>
+                <p class="mv-text">
+                  To build a strong programming culture on campus by encouraging
+                  students to practice coding consistently, learn Data
+                  Structures and Algorithms in depth, and prepare for technical
+                  interviews through structured learning plans, hands‑on
+                  sessions, and collaborative activities.
+                </p>
+                <div class="mv-accent" aria-hidden="true"></div>
+              </article>
+
+              <article class="mv-card">
+                <div class="mv-label">Vision</div>
+                <h3 class="mv-title">Create an industry‑ready tech community</h3>
+                <p class="mv-text">
+                  To create a vibrant technical community at RIT Chennai where
+                  students continuously improve their problem‑solving abilities,
+                  share knowledge with peers, and graduate as confident,
+                  industry‑ready software professionals who can excel in
+                  competitive roles.
+                </p>
+                <div class="mv-accent" aria-hidden="true"></div>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <!-- Community Activities -->
+        <section id="activities">
+          <div class="container">
+            <header class="section-header">
+              <div class="section-kicker">Community activities</div>
+              <h2 class="section-title">What you can do as part of GFG RIT</h2>
+              <p class="section-subtitle">
+                Join a mix of guided learning, peer discussions, and practical
+                opportunities that keep you consistent and motivated.
+              </p>
+            </header>
+
+            <div class="activities-grid">
+              <article class="activity-card">
+                <div class="activity-icon">{"{"}{"}"} </div>
+                <h3 class="activity-title">Practice coding regularly</h3>
+                <p class="activity-text">
+                  Solve problems on GeeksforGeeks and other platforms to build
+                  strong foundations in logic, implementation, and debugging.
+                </p>
+              </article>
+
+              <article class="activity-card">
+                <div class="activity-icon">Σ</div>
+                <h3 class="activity-title">DSA learning sessions</h3>
+                <p class="activity-text">
+                  Attend structured sessions on arrays, trees, graphs, dynamic
+                  programming, and more with hands‑on problem walkthroughs.
+                </p>
+              </article>
+
+              <article class="activity-card">
+                <div class="activity-icon">📚</div>
+                <h3 class="activity-title">Placement‑oriented resources</h3>
+                <p class="activity-text">
+                  Access curated roadmaps, topic‑wise question sets, and
+                  interview preparation materials specially picked for RIT
+                  students.
+                </p>
+              </article>
+
+              <article class="activity-card">
+                <div class="activity-icon">🏆</div>
+                <h3 class="activity-title">Contests &amp; hackathons</h3>
+                <p class="activity-text">
+                  Take part in coding contests, hackathons, and competitions to
+                  experience real‑time pressure and sharpen problem‑solving.
+                </p>
+              </article>
+
+              <article class="activity-card">
+                <div class="activity-icon">📢</div>
+                <h3 class="activity-title">Stay updated on events</h3>
+                <p class="activity-text">
+                  Never miss important technical talks, workshops, bootcamps,
+                  and career‑focused events happening on campus.
+                </p>
+              </article>
+
+              <article class="activity-card">
+                <div class="activity-icon">🤝</div>
+                <h3 class="activity-title">Collaborative peer learning</h3>
+                <p class="activity-text">
+                  Learn in groups, share approaches, review solutions, and grow
+                  together as a supportive coding community.
+                </p>
+              </article>
+            </div>
+
+            <div class="cta-strip">
+              <div>
+                <h3 class="cta-strip-title">Ready to get started with GFG RIT?</h3>
+                <p class="cta-strip-text">
+                  Explore the community dashboard, join upcoming sessions, and
+                  start your consistent coding journey today.
+                </p>
+              </div>
+              <div class="cta-strip-actions">
+                <a
+                  href="./Community%20Dashboard/index.html"
+                  class="btn btn-light"
+                  >Open Community Dashboard</a
+                >
+                <a href="./Event%20View/index.html" class="btn btn-outline"
+                  >View upcoming events</a
+                >
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer class="site-footer">
+        <div class="container">
+          <div class="footer-inner">
+            <div id="contact">
+              <div class="footer-brand">GFG RIT Chennai</div>
+              <div>Rajalakshmi Institute of Technology · GeeksforGeeks Campus Body</div>
+              <div>Contact: Nidhin, Club lead, GFG RIT · Phone: 7558124869</div>
+              <div>© <span id="yearSpan"></span> GFG RIT. All rights reserved.</div>
+            </div>
+            <nav class="footer-links" aria-label="Footer navigation">
+              <a href="#top" class="footer-link">Back to top</a>
+              <a href="#about" class="footer-link">About</a>
+              <a href="#activities" class="footer-link">Community Activities</a>
+              <a href="./Event%20View/index.html" class="footer-link">Events</a>
+            </nav>
+          </div>
+        </div>
+      </footer>
+    </div>
+
+    <script>
+      (function () {
+        const toggle = document.getElementById("navToggle");
+        const page = document.body;
+        const navLinks = document.querySelectorAll(".nav-link[href^=\"#\"]");
+        const yearSpan = document.getElementById("yearSpan");
+
+        if (yearSpan) {
+          yearSpan.textContent = new Date().getFullYear().toString();
+        }
+
+        if (toggle) {
+          toggle.addEventListener("click", function () {
+            page.classList.toggle("nav-open");
+          });
+        }
+
+        navLinks.forEach(function (link) {
+          link.addEventListener("click", function (event) {
+            const targetId = this.getAttribute("href").slice(1);
+            const target = document.getElementById(targetId);
+            if (target) {
+              event.preventDefault();
+              const headerOffset = 64;
+              const rect = target.getBoundingClientRect();
+              const scrollTop =
+                window.pageYOffset || document.documentElement.scrollTop;
+              const offsetTop = rect.top + scrollTop - headerOffset;
+              window.scrollTo({
+                top: offsetTop,
+                behavior: "smooth",
+              });
+            }
+            page.classList.remove("nav-open");
+          });
+        });
+      })();
+    </script>
+  </body>
+</html>
