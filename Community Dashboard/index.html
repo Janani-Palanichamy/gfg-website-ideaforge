@@ -5,6 +5,11 @@
   <title>Community Dashboard | Campus Sessions</title>
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <link rel="stylesheet" href="style.css" />
+  <script src="../assets/auth.js"></script>
+  <script>
+    // Protect this page - only students allowed
+    protectPage('student', 'Only students can access this page.');
+  </script>
 </head>
 <body class="role-student">
   <!-- Change body class to role-faculty for faculty view -->
@@ -43,17 +48,29 @@
         <ul class="nav-links" id="mainNav">
           <li><a href="../index.html#home" class="nav-link">Home</a></li>
           <li><a href="../index.html#about" class="nav-link">About</a></li>
-          <li><a href="./index.html" class="nav-link active" aria-current="page">Community Dashboard</a></li>
+          <li><a href="./index.html" class="nav-link active" aria-current="page">Community</a></li>
           <li><a href="../create%20session/index.html" class="nav-link nav-link-create">Create Session</a></li>
-          <li><a href="../Event%20View/index.html" class="nav-link nav-link-events">Event View</a></li>
-          <li><a href="#footer" class="nav-link">Contact</a></li>
+          <li><a href="../Event%20View/index.html" class="nav-link nav-link-events">Events</a></li>
+          <li><a href="../learning-resources.html" class="nav-link">Learning</a></li>
+          <li><a href="#" onclick="logout(); return false;" class="nav-link" style="color: #e74c3c; font-weight: 600;">Logout</a></li>
         </ul>
       </nav>
 
       <div class="nav-user">
         <span class="role-pill role-pill-student">Student</span>
-        <div class="avatar">SJ</div>
+        <div class="user-info">
+          <div class="user-name" id="userName">Student</div>
+          <div class="user-email" id="userEmail">student@rit.edu</div>
+        </div>
       </div>
+      <script>
+        // Update user info from localStorage
+        const user = getCurrentUser();
+        if (user) {
+          document.getElementById('userName').textContent = user.name || 'Student';
+          document.getElementById('userEmail').textContent = user.email || 'student@rit.edu';
+        }
+      </script>
     </div>
   </header>
 
@@ -148,13 +165,13 @@
 
           <!-- Tabs / views -->
           <div class="panel-tabs">
-            <button class="panel-tab active">All communities</button>
-            <button class="panel-tab">Joined</button>
-            <button class="panel-tab">Suggested</button>
+            <button class="panel-tab active" data-tab="communities">All Communities</button>
+            <button class="panel-tab" data-tab="sessions">Sessions</button>
           </div>
 
-          <!-- Community cards -->
-          <div class="community-grid">
+          <!-- Community cards view -->
+          <div id="communities-view" class="tab-content active">
+            <div class="community-grid">
             <article class="community-card">
               <div class="community-header">
                 <div class="community-avatar community-avatar-blue">AI</div>
@@ -235,10 +252,65 @@
               </div>
             </article>
           </div>
+          </div>
+
+          <!-- Sessions view -->
+          <div id="sessions-view" class="tab-content">
+            <div class="sessions-grid" id="sessionsGrid">
+              <p style="text-align: center; padding: 40px; color: #666;">Loading sessions...</p>
+            </div>
+          </div>
         </section>
       </div>
     </section>
   </main>
+
+  <!-- Registration Modal -->
+  <div class="modal" id="registrationModal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2>Register for Session</h2>
+        <button class="modal-close" id="closeModal">&times;</button>
+      </div>
+      <form id="registrationForm" class="registration-form">
+        <input type="hidden" id="sessionId" />
+        <input type="hidden" id="sessionTitle" />
+        
+        <div class="form-group">
+          <label for="regName">Name<span class="required">*</span></label>
+          <input type="text" id="regName" name="name" class="form-input" placeholder="Your full name" required />
+        </div>
+
+        <div class="form-group">
+          <label for="regEmail">Email<span class="required">*</span></label>
+          <input type="email" id="regEmail" name="email" class="form-input" placeholder="your.email@rit.edu" required />
+        </div>
+
+        <div class="form-group">
+          <label for="regDept">Department<span class="required">*</span></label>
+          <input type="text" id="regDept" name="department" class="form-input" placeholder="e.g., Computer Science" required />
+        </div>
+
+        <div class="form-group">
+          <label for="regYear">Year<span class="required">*</span></label>
+          <select id="regYear" name="year" class="form-input" required>
+            <option value="">Select your year</option>
+            <option value="1">1st Year</option>
+            <option value="2">2nd Year</option>
+            <option value="3">3rd Year</option>
+            <option value="4">4th Year</option>
+          </select>
+        </div>
+
+        <div class="form-status" id="formStatus"></div>
+
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary">Register</button>
+          <button type="button" class="btn btn-secondary" id="cancelReg">Cancel</button>
+        </div>
+      </form>
+    </div>
+  </div>
 
   <footer class="site-footer">
     <div class="container footer-container" id="footer">

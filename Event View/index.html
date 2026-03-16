@@ -5,6 +5,11 @@
   <title>Events View | Campus Sessions</title>
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <link rel="stylesheet" href="style.css" />
+  <script src="../assets/auth.js"></script>
+  <script>
+    // Protect this page - only students allowed
+    protectPage('student', 'Only students can access this page.');
+  </script>
 </head>
 <body class="role-student">
   <!-- Change body class to role-faculty for faculty view -->
@@ -43,17 +48,29 @@
         <ul class="nav-links" id="mainNav">
           <li><a href="../index.html#home" class="nav-link">Home</a></li>
           <li><a href="../index.html#about" class="nav-link">About</a></li>
-          <li><a href="../Community%20Dashboard/index.html" class="nav-link">Community Dashboard</a></li>
+          <li><a href="../Community%20Dashboard/index.html" class="nav-link">Community</a></li>
           <li><a href="../create%20session/index.html" class="nav-link nav-link-create">Create Session</a></li>
-          <li><a href="#" class="nav-link active" aria-current="page">Event View</a></li>
-          <li><a href="#footer" class="nav-link">Contact</a></li>
+          <li><a href="#" class="nav-link active" aria-current="page">Events</a></li>
+          <li><a href="../learning-resources.html" class="nav-link">Learning</a></li>
+          <li><a href="#" onclick="logout(); return false;" class="nav-link" style="color: #e74c3c; font-weight: 600;">Logout</a></li>
         </ul>
       </nav>
 
       <div class="nav-user">
         <span class="role-pill role-pill-student">Student</span>
-        <div class="avatar">SJ</div>
+        <div class="user-info">
+          <div class="user-name" id="userName">Student</div>
+          <div class="user-email" id="userEmail">student@rit.edu</div>
+        </div>
       </div>
+      <script>
+        // Update user info from localStorage
+        const user = getCurrentUser();
+        if (user) {
+          document.getElementById('userName').textContent = user.name || 'Student';
+          document.getElementById('userEmail').textContent = user.email || 'student@rit.edu';
+        }
+      </script>
     </div>
   </header>
 

@@ -16,6 +16,7 @@
   const previewRegistration = document.getElementById("previewRegistration");
 
   const titleInput = document.getElementById("title");
+  const speakerNameInput = document.getElementById("speakerName");
   const descriptionInput = document.getElementById("description");
   const typeSelect = document.getElementById("type");
   const deptInput = document.getElementById("department");
@@ -128,11 +129,11 @@
   updatePreview();
 
   if (form) {
-    form.addEventListener("submit", (e) => {
+    form.addEventListener("submit", async (e) => {
       e.preventDefault();
       if (statusEl) statusEl.textContent = "";
 
-      const requiredFields = [titleInput, descriptionInput, typeSelect, dateInput, startTimeInput, locationInput];
+      const requiredFields = [titleInput, speakerNameInput, descriptionInput, typeSelect, dateInput, startTimeInput, locationInput];
       let valid = true;
 
       requiredFields.forEach((field) => {
@@ -153,9 +154,59 @@
         return;
       }
 
-      if (statusEl) {
-        statusEl.textContent = "Session published (mock). In a real app this would save to your backend.";
-        statusEl.style.color = "#a5b4fc";
+      // Get faculty ID from localStorage or use default
+      let facultyId = 1; // Default fallback
+      const facultyData = localStorage.getItem('faculty');
+      if (facultyData) {
+        try {
+          const faculty = JSON.parse(facultyData);
+          facultyId = faculty.id || 1;
+        } catch (err) {
+          console.error('Error parsing faculty data:', err);
+        }
+      }
+
+      // Submit to backend API with only required fields
+      const sessionData = {
+        session_title: titleInput.value.trim(),
+        speaker_name: speakerNameInput.value.trim(),
+        date: dateInput.value,
+        time: startTimeInput.value,
+        description: descriptionInput.value.trim(),
+        created_by: facultyId,
+      };
+
+      try {
+        const response = await fetch("/api/sessions", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify(sessionData),
+        });
+
+        const result = await response.json();
+
+        if (!response.ok) {
+          throw new Error(result.error || "Failed to create session");
+        }
+
+        if (statusEl) {
+          statusEl.textContent = "✓ Session published successfully! Sessions are now visible to all students.";
+          statusEl.style.color = "#2f8d46";
+        }
+
+        // Reset form
+        setTimeout(() => {
+          form.reset();
+          updatePreview();
+        }, 1500);
+      } catch (error) {
+        console.error("Error submitting form:", error);
+        if (statusEl) {
+          statusEl.textContent = "✗ " + error.message;
+          statusEl.style.color = "#f97316";
+        }
       }
     });
   }

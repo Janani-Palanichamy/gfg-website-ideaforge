@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Faculty Dashboard | GFG RIT</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="../assets/auth.js"></script>
+  <script>
+    // Protect this page - only faculty allowed
+    protectPage('faculty', 'Only faculty can access the dashboard.');
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-container">
+      <a href="../index.html" class="brand">
+        <div class="brand-logo">GFG</div>
+        <div class="brand-text">
+          <span class="brand-name">GFG RIT</span>
+          <span class="brand-tagline">Faculty Dashboard</span>
+        </div>
+      </a>
+
+      <nav class="nav">
+        <ul class="nav-links">
+          <li><a href="../index.html" class="nav-link">Home</a></li>
+          <li><a href="./index.html" class="nav-link active">Dashboard</a></li>
+          <li><a href="../create%20session/index.html" class="nav-link">Create Session</a></li>
+          <li><a href="#" class="nav-link logout-link" id="logoutBtn">Logout</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-user">
+        <div class="user-info">
+          <span class="user-name" id="userName">Faculty</span>
+          <span class="user-email" id="userEmail">faculty@rit.edu</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="dashboard-main">
+    <section class="dashboard-header">
+      <div class="container">
+        <h1 class="dashboard-title">My Sessions & Registrations</h1>
+        <p class="dashboard-subtitle">View and manage your created sessions and student registrations</p>
+      </div>
+    </section>
+
+    <div class="container dashboard-container">
+      <div id="sessionsContent" class="dashboard-content">
+        <!-- Sessions will be loaded here -->
+      </div>
+
+      <div id="loadingState" class="loading-state">
+        <p>Loading your sessions...</p>
+      </div>
+
+      <div id="emptyState" class="empty-state" style="display: none;">
+        <div class="empty-state-content">
+          <div class="empty-icon">📝</div>
+          <h2>No sessions created yet</h2>
+          <p>Create your first session to get started</p>
+          <a href="../create%20session/index.html" class="btn btn-primary">Create Session</a>
+        </div>
+      </div>
+
+      <div id="errorState" class="error-state" style="display: none;">
+        <div class="error-content">
+          <div class="error-icon">⚠️</div>
+          <h2>Failed to load sessions</h2>
+          <p id="errorMessage">Please try refreshing the page</p>
+          <button class="btn btn-primary" onclick="location.reload()">Refresh Page</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
